@@ -1,0 +1,24 @@
+{%- comment -%}
+  Renders a product's price with optional compare-at price.
+  Accepts:
+  - product: {Object} Product Liquid object (optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign target = product.selected_or_first_available_variant | default: product
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 0
+  assign money_price = price | money
+-%}
+
+<div class="price{% if compare_at_price > price %} price--on-sale{% endif %}">
+  {%- if compare_at_price > price -%}
+    <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+    <span class="price__sale">{{ money_price }}</span>
+    <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare_at_price | money }}</s>
+  {%- else -%}
+    <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+    <span class="price__regular">{{ money_price }}</span>
+  {%- endif -%}
+</div>

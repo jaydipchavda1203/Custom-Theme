@@ -1,0 +1,31 @@
+<footer class="site-footer">
+  <div class="page-width site-footer__inner">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ 'sections.footer.copyright' | t }}</p>
+
+    {%- if section.settings.menu != blank -%}
+      <nav aria-label="Footer menu">
+        <ul class="site-header__nav">
+          {%- for link in section.settings.menu.links -%}
+            <li>
+              <a href="{{ link.url }}">{{ link.title | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "footer",
+      "label": "Menu"
+    }
+  ]
+}
+{% endschema %}

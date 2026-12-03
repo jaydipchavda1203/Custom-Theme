@@ -1,0 +1,75 @@
+<section class="section-spacing">
+  <div class="page-width">
+    <h1>{{ 'templates.cart.title' | t }}</h1>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate>
+        <table class="cart-items">
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Price</th>
+              <th>{{ 'products.product.quantity' | t }}</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr>
+                <td>
+                  <a href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <div><small>{{ item.variant.title | escape }}</small></div>
+                  {%- endunless -%}
+                  <div>
+                    <a href="{{ item.url_to_remove }}">{{ 'templates.cart.remove' | t }}</a>
+                  </div>
+                </td>
+                <td>{{ item.final_price | money }}</td>
+                <td>
+                  <input
+                    type="number"
+                    name="updates[]"
+                    id="updates_{{ item.key }}"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    aria-label="{{ 'products.product.quantity' | t }}"
+                  >
+                </td>
+                <td>{{ item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <div class="cart-footer">
+          <p>
+            <strong>{{ 'templates.cart.subtotal' | t }}:</strong>
+            {{ cart.total_price | money }}
+          </p>
+          <div>
+            <button type="submit" name="update" class="button">
+              {{ 'templates.cart.update' | t }}
+            </button>
+            <button type="submit" name="checkout" class="button">
+              {{ 'templates.cart.checkout' | t }}
+            </button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <p>{{ 'templates.cart.empty' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="button">
+        {{ 'templates.cart.continue_shopping' | t }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart items",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

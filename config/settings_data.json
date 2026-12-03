@@ -1,0 +1,11 @@
+{
+  "current": {
+    "color_background": "#ffffff",
+    "color_text": "#121212",
+    "color_accent": "#111827",
+    "color_button_text": "#ffffff",
+    "type_header_font": "assistant_n4",
+    "type_body_font": "assistant_n4",
+    "page_width": 1200
+  }
+}

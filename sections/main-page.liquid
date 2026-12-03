@@ -1,0 +1,14 @@
+<section class="section-spacing">
+  <div class="page-width">
+    <h1>{{ page.title | escape }}</h1>
+    <div>{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}

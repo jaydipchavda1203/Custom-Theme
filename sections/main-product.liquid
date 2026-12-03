@@ -1,0 +1,91 @@
+<section class="section-spacing">
+  <div class="page-width main-product">
+    <div class="main-product__media">
+      {%- if product.featured_image != blank -%}
+        {{
+          product.featured_image
+          | image_url: width: 1000
+          | image_tag:
+            widths: '500, 750, 1000',
+            alt: product.featured_image.alt | default: product.title | escape
+        }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="main-product__details">
+      <h1>{{ product.title | escape }}</h1>
+
+      {% render 'price', product: product %}
+
+      {%- if product.description != blank -%}
+        <div class="main-product__description">
+          {{ product.description }}
+        </div>
+      {%- endif -%}
+
+      {%- assign current_variant = product.selected_or_first_available_variant -%}
+      {%- form 'product', product, class: 'main-product__form' -%}
+        {%- if product.has_only_default_variant -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- else -%}
+          <div class="main-product__field">
+            <label for="ProductVariantSelect-{{ section.id }}">Variant</label>
+            <select
+              id="ProductVariantSelect-{{ section.id }}"
+              name="id"
+              data-variant-select
+            >
+              {%- for variant in product.variants -%}
+                <option
+                  value="{{ variant.id }}"
+                  data-available="{{ variant.available }}"
+                  {% if variant.id == current_variant.id %}selected="selected"{% endif %}
+                  {% unless variant.available %}disabled="disabled"{% endunless %}
+                >
+                  {{ variant.title | escape }} &ndash; {{ variant.price | money }}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endif -%}
+
+        <div class="main-product__field">
+          <label for="Quantity-{{ section.id }}">{{ 'products.product.quantity' | t }}</label>
+          <input
+            id="Quantity-{{ section.id }}"
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+          >
+        </div>
+
+        <button
+          type="submit"
+          name="add"
+          class="button"
+          data-add-to-cart
+          data-add-text="{{ 'products.product.add_to_cart' | t }}"
+          data-sold-out-text="{{ 'products.product.sold_out' | t }}"
+          {% unless current_variant.available %}disabled="disabled"{% endunless %}
+        >
+          {%- if current_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "settings": []
+}
+{% endschema %}
